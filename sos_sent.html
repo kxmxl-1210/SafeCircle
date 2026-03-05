@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SafeCircle — SOS Sent!</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="nav-brand">
+      <span class="nav-icon">🛡️</span>
+      <span class="nav-title">SafeCircle</span>
+    </div>
+  </nav>
+
+  <div class="page">
+    <div class="sos-confirm-wrapper">
+
+      <div class="sos-confirm-card">
+        <div class="sos-pulse-ring">
+          <div class="sos-big-icon">🚨</div>
+        </div>
+
+        <h2>SOS Alert Sent!</h2>
+        <p class="sos-confirm-sub">Your safe circle has been notified immediately.</p>
+        <p class="sos-confirm-name">Alert sent by: <strong>{{ name }}</strong></p>
+
+        <div class="notified-box">
+          <h4>✅ Notified Contacts</h4>
+          {% for c in contacts %}
+            <div class="notified-item">
+              <span>{{ c.emoji }} {{ c.name }}</span>
+              <span class="notified-phone">📞 {{ c.phone }}</span>
+              <span class="notified-check">✓ Alerted</span>
+            </div>
+          {% endfor %}
+        </div>
+
+        <div class="emergency-numbers">
+          <h4>📟 Emergency Numbers</h4>
+          <div class="emer-grid">
+            <div class="emer-item">🚔 Police: <strong>100</strong></div>
+            <div class="emer-item">🚑 Ambulance: <strong>108</strong></div>
+            <div class="emer-item">🚒 Fire: <strong>101</strong></div>
+            <div class="emer-item">👩 Women: <strong>1091</strong></div>
+          </div>
+        </div>
+
+        <a href="/dashboard" class="btn-primary">← Back to Dashboard</a>
+      </div>
+
+    </div>
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SafeCircle — Dashboard</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="nav-brand">
+      <span class="nav-icon">🛡️</span>
+      <span class="nav-title">SafeCircle</span>
+    </div>
+    <div class="nav-right">
+      <span class="nav-user">👤 {{ name }}</span>
+      <a href="/logout" class="nav-logout">Logout</a>
+    </div>
+  </nav>
+
+  <div class="page">
+
+    <!-- GREETING -->
+    <div class="greeting">
+      <h2>Hello, {{ name }} 👋</h2>
+      <p>You are safe. Your circle is always watching over you.</p>
+      <div class="status-badge">🟢 Status: Safe</div>
+    </div>
+
+    <!-- SOS + CHECKIN -->
+    <div class="action-row">
+
+      <div class="sos-card">
+        <div class="sos-icon">🆘</div>
+        <h3>Emergency SOS</h3>
+        <p>Instantly alert your entire safe circle</p>
+        <form method="POST" action="/sos">
+          <button type="submit" class="btn-sos">SEND SOS ALERT</button>
+        </form>
+      </div>
+
+      <div class="side-actions">
+
+        <div class="action-card green">
+          <div class="action-emoji">✅</div>
+          <div>
+            <h4>Safe Check-in</h4>
+            <p>Let your circle know you're okay</p>
+          </div>
+          <form method="POST" action="/checkin">
+            <button type="submit" class="btn-small green-btn">Check In</button>
+          </form>
+        </div>
+
+        <div class="action-card blue">
+          <div class="action-emoji">📞</div>
+          <div>
+            <h4>Fake Call</h4>
+            <p>Escape uncomfortable situations</p>
+          </div>
+          <a href="/fakecall" class="btn-small blue-btn">Trigger</a>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- INFO GRID -->
+    <div class="info-grid">
+
+      <!-- SAFE CIRCLE -->
+      <div class="info-card">
+        <div class="card-header">
+          <h3>👥 My Safe Circle</h3>
+          <span class="badge green-badge">{{ contacts|length }} Active</span>
+        </div>
+        <div class="contact-list">
+          {% for c in contacts %}
+          <div class="contact-item">
+            <div class="contact-avatar">{{ c.emoji }}</div>
+            <div class="contact-info">
+              <strong>{{ c.name }}</strong>
+              <span>📞 {{ c.phone }}</span>
+            </div>
+            <div class="contact-dot"></div>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+
+      <!-- RECENT ALERTS -->
+      <div class="info-card">
+        <div class="card-header">
+          <h3>🔔 Recent Alerts</h3>
+          <span class="badge red-badge">{{ alerts|length }}</span>
+        </div>
+        <div class="alert-list">
+          {% if alerts %}
+            {% for alert in alerts[:5] %}
+              <div class="alert-item">{{ alert }}</div>
+            {% endfor %}
+          {% else %}
+            <div class="empty-state">
+              <p>✨ No alerts yet</p>
+              <p>You're all safe!</p>
+            </div>
+          {% endif %}
+        </div>
+      </div>
+
+      <!-- SAFETY TIPS -->
+      <div class="info-card tips-card">
+        <div class="card-header">
+          <h3>💡 Safety Tips</h3>
+        </div>
+        <div class="tips-list">
+          {% for tip in tips %}
+            <div class="tip-item">
+              <span class="tip-dot">•</span>
+              <span>{{ tip }}</span>
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>🛡️ SafeCircle — Built with care for your safety</p>
+  </footer>
+
+</body>
+</html>

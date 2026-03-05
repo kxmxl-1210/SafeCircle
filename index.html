@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SafeCircle — Login</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body class="auth-body">
+
+  <div class="auth-wrapper">
+
+    <div class="auth-brand">
+      <div class="brand-icon">🛡️</div>
+      <h1>SafeCircle</h1>
+      <p>Your personal safety companion</p>
+    </div>
+
+    <div class="auth-card">
+      <h2>Welcome back</h2>
+      <p class="auth-sub">Login to access your safety dashboard</p>
+
+      {% if error %}
+        <div class="alert-error">{{ error }}</div>
+      {% endif %}
+
+      <form method="POST" action="/login">
+        <div class="form-group">
+          <label>📧 Email Address</label>
+          <input type="email" name="email" placeholder="Enter your email" required>
+        </div>
+        <div class="form-group">
+          <label>🔒 Password</label>
+          <input type="password" name="password" placeholder="Enter your password" required>
+        </div>
+        <button type="submit" class="btn-primary full-width">Login →</button>
+      </form>
+
+      <div class="demo-hint">
+        <p>🧪 Demo Login</p>
+        <p>Email: <strong>priya@gmail.com</strong> &nbsp;|&nbsp; Password: <strong>1234</strong></p>
+      </div>
+    </div>
+
+  </div>
+
+</body>
+</html>

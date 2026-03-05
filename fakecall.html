@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SafeCircle — Fake Call</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body class="dark-body">
+
+  <div class="call-screen">
+
+    <div class="call-top">
+      <p class="call-network">📶 SafeCircle</p>
+    </div>
+
+    <div class="call-info">
+      <div class="call-avatar">👩</div>
+      <h2 class="caller-name">Mom</h2>
+      <p class="call-status" id="callStatus">Incoming Call...</p>
+    </div>
+
+    <div class="call-actions" id="incomingActions">
+      <a href="/dashboard" class="call-btn decline">
+        <span>📵</span>
+        <small>Decline</small>
+      </a>
+      <button class="call-btn accept" onclick="acceptCall()">
+        <span>📞</span>
+        <small>Accept</small>
+      </button>
+    </div>
+
+    <div class="call-active hidden" id="activeCall">
+      <p class="call-timer" id="callTimer">00:00</p>
+      <div class="call-active-actions">
+        <div class="call-opt">🔇<small>Mute</small></div>
+        <div class="call-opt">🔊<small>Speaker</small></div>
+        <div class="call-opt">⌨️<small>Keypad</small></div>
+      </div>
+      <a href="/dashboard" class="call-btn decline big-decline">
+        <span>📵</span>
+        <small>End Call</small>
+      </a>
+    </div>
+
+  </div>
+
+  <style>
+    /* Extra styles specific to call screen */
+    .dark-body { background: #0d0d0d; }
+    .call-screen {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 60px 30px 80px;
+      background: linear-gradient(180deg, #1a1a2e 0%, #0d0d0d 100%);
+      color: white;
+    }
+    .call-top { width: 100%; text-align: center; }
+    .call-network { color: #aaa; font-size: 13px; }
+    .call-info { text-align: center; }
+    .call-avatar {
+      font-size: 90px;
+      width: 130px; height: 130px;
+      background: #1e1e3a;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 20px;
+      border: 3px solid #00e5a0;
+      animation: ringPulse 1.5s infinite;
+    }
+    @keyframes ringPulse {
+      0%,100%{ box-shadow: 0 0 0 0 rgba(0,229,160,0.3); }
+      50%    { box-shadow: 0 0 0 20px rgba(0,229,160,0); }
+    }
+    .caller-name { font-size: 32px; font-weight: 700; }
+    .call-status { color: #aaa; margin-top: 8px; font-size: 15px; }
+    .call-actions { display: flex; gap: 60px; align-items: center; }
+    .call-btn {
+      width: 70px; height: 70px;
+      border-radius: 50%;
+      border: none;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      cursor: pointer;
+      font-size: 26px;
+      text-decoration: none;
+      gap: 4px;
+    }
+    .call-btn small { font-size: 11px; color: white; font-family: 'Segoe UI', sans-serif; }
+    .decline { background: #e63946; }
+    .accept  { background: #00c47a; }
+    .hidden  { display: none; }
+    .call-active { display: flex; flex-direction: column; align-items: center; gap: 30px; width: 100%; }
+    .call-timer { font-size: 42px; font-weight: 300; color: #00e5a0; letter-spacing: 0.1em; }
+    .call-active-actions { display: flex; gap: 30px; }
+    .call-opt {
+      width: 60px; height: 60px;
+      background: rgba(255,255,255,0.08);
+      border-radius: 50%;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      font-size: 22px; gap: 3px; cursor: pointer;
+    }
+    .call-opt small { font-size: 10px; color: #aaa; }
+    .big-decline { width: 80px; height: 80px; font-size: 30px; }
+  </style>
+
+  <script>
+    let timerInterval;
+    let seconds = 0;
+
+    function acceptCall() {
+      document.getElementById('incomingActions').classList.add('hidden');
+      document.getElementById('activeCall').classList.remove('hidden');
+      document.getElementById('callStatus').innerText = 'Connected';
+      timerInterval = setInterval(() => {
+        seconds++;
+        let m = String(Math.floor(seconds/60)).padStart(2,'0');
+        let s = String(seconds % 60).padStart(2,'0');
+        document.getElementById('callTimer').innerText = m + ':' + s;
+      }, 1000);
+    }
+  </script>
+
+</body>
+</html>
